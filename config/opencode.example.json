@@ -1,0 +1,34 @@
+{
+  "mcp": {
+    "servers": {
+      "ia-local": {
+        "type": "local",
+        "codemode": false,
+        "command": [
+          "python",
+          "C:\\Users\\TU_USUARIO\\IA-Local\\herramientas\\servidor_mcp.py"
+        ],
+        "cwd": "C:\\Users\\TU_USUARIO\\IA-Local",
+        "environment": {
+          "PYTHONUTF8": "1",
+          "PYTHONIOENCODING": "utf-8"
+        }
+      }
+    }
+  },
+  "agents": {
+    "personal": {
+      "description": "IA local personal con herramientas MCP de documentos, memoria y código",
+      "mode": "primary",
+      "model": "ollama/qwen3.5-4b-personal:latest",
+      "steps": 10,
+      "permissions": [
+        { "action": "execute", "resource": "*", "effect": "deny" },
+        { "action": "webfetch", "resource": "*", "effect": "deny" },
+        { "action": "websearch", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" }
+      ],
+      "system": "Eres el agente personal de IA Local. Responde en español, breve y sin inventar datos; usa las herramientas ia-local para documentos, memoria y código, y cita archivo y página o línea."
+    }
+  }
+}

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+memoria/
+documentos/
+revisiones/
+modelos/
+*.gguf
+*.safetensors
+*.log
