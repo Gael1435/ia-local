@@ -1,12 +1,16 @@
 # Atajo global de voz (push-to-talk) para IA Local: Ctrl+Alt+V
 # Al pulsar el atajo lanza en segundo plano: python voz.py --pulsar
+# Requiere Windows + PowerShell y las variables IA_LOCAL_HOME / IA_LOCAL_PYTHON (opcional).
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 
-$py = 'C:\Users\gaele\AppData\Local\Programs\Python\Python311\python.exe'
-$script = 'C:\Users\gaele\IA-Local\herramientas\voz.py'
-$wd = 'C:\Users\gaele\IA-Local'
-$log = 'C:\AI\logs_voz_atajo.txt'
+$base = if ($env:IA_LOCAL_HOME) { $env:IA_LOCAL_HOME } else { Join-Path $env:USERPROFILE 'IA-Local' }
+$py = if ($env:IA_LOCAL_PYTHON) { $env:IA_LOCAL_PYTHON } else { 'python' }
+$script = Join-Path $PSScriptRoot 'voz.py'
+$wd = Split-Path $PSScriptRoot -Parent
+$logDir = Join-Path $base 'logs'
+if (-not (Test-Path $logDir)) { New-Item -ItemType Directory -Force -Path $logDir | Out-Null }
+$log = Join-Path $logDir 'logs_voz_atajo.txt'
 
 $src = @"
 using System;

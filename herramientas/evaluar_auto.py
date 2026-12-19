@@ -24,11 +24,12 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
+import config_ia as cfg
 
-BASE = Path(r"C:\Users\gaele\IA-Local")
+BASE = cfg.HOME
 TOOLS = BASE / "herramientas"
 REV = BASE / "revisiones"
-LOG = Path(r"C:\AI\logs_eval_auto.txt")
+LOG = (cfg.LOGS / "logs_eval_auto.txt")
 HIST = REV / "eval_auto_historial.jsonl"
 ALERTAS = REV / "eval_auto_alertas.txt"
 PY = sys.executable

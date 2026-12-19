@@ -1,0 +1,8 @@
+# Entrenamiento QLoRA/ORPO: instala la version de PyTorch con CUDA adecuada para tu GPU antes.
+torch
+transformers
+datasets
+peft
+accelerate
+safetensors
+sentencepiece

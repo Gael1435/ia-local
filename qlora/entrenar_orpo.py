@@ -30,7 +30,7 @@ if hasattr(sys.stdout, "reconfigure"):
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import entrenar_qlora as base  # noqa: E402
 
-BASE = Path(r"C:\AI\qlora")
+BASE = Path(os.environ.get("IA_LOCAL_QLORA", str(Path(__file__).resolve().parent)))
 DATA_DIR = BASE / "datos"
 OUT_DIR = BASE / "salida"
 MAX_LEN = 256

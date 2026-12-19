@@ -2,7 +2,7 @@
 """Evaluacion de TOOL CALLING del agente `personal` (OpenCode + MCP ia-local).
 
 Ejecuta 11 tareas reales con `opencode-cli run --agent personal --format json --archived --auto`
-en el espacio de trabajo C:\\Users\\gaele\\IA-Local y comprueba:
+en la carpeta de trabajo configurada (IA_LOCAL_HOME) y comprueba:
   - uso de herramientas MCP: read-only (documentos, memoria, estado, codigo, proyectos)
   - disciplina de no llamar herramientas cuando no hacen falta
   - fidelidad a la salida de la herramienta (formatos correctos, citas archivo+lineas/pagina)
@@ -26,8 +26,9 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
+import config_ia as cfg
 
-WORKDIR = Path(r"C:\Users\gaele\IA-Local")
+WORKDIR = cfg.HOME
 TOOLS = WORKDIR / "herramientas"
 OUT_DIR = WORKDIR / "revisiones"
 MEMORIA = WORKDIR / "memoria" / "MEMORIA.md"

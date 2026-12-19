@@ -13,11 +13,12 @@ import time
 import unicodedata
 from datetime import datetime
 from pathlib import Path
+import config_ia as cfg
 
 import requests
 
-DATOS = Path(r"C:\AI\qlora\datos")
-OUT = Path(r"C:\Users\gaele\IA-Local\revisiones")
+DATOS = (cfg.QLORA / "datos")
+OUT = (cfg.HOME / "revisiones")
 OLLAMA = "http://127.0.0.1:11434"
 
 

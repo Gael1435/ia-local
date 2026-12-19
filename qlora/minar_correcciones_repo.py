@@ -7,6 +7,8 @@ en nuevos.jsonl mediante aprendizaje.guardar_correccion.
 """
 from __future__ import annotations
 
+import os
+
 import json
 import re
 import sys
@@ -16,8 +18,8 @@ from pathlib import Path
 
 import requests
 
-DATOS = Path(r"C:\AI\qlora\datos")
-TOOLS = Path(r"C:\Users\gaele\IA-Local\herramientas")
+DATOS = Path(__file__).resolve().parent / "datos"
+TOOLS = Path(__file__).resolve().parent.parent / "herramientas"
 sys.path.insert(0, str(TOOLS))
 import aprendizaje  # noqa: E402
 

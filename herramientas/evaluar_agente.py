@@ -21,6 +21,7 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
+import config_ia as cfg
 
 import requests
 
@@ -28,7 +29,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 OLLAMA = "http://127.0.0.1:11434"
-OUT_DIR = Path(r"C:\Users\gaele\IA-Local\revisiones")
+OUT_DIR = (cfg.HOME / "revisiones")
 BANNED = ["excelente pregunta", "¡claro!", "claro que sí", "con mucho gusto", "como modelo de lenguaje",
           "¡por supuesto!", "no dudes en", "espero que esto te ayude", "encantado de ayudar", "me alegra mucho"]
 

@@ -24,9 +24,10 @@ import codigo  # noqa: E402
 import simbolos  # noqa: E402
 import pruebas_repo  # noqa: E402
 import aprendizaje  # noqa: E402
+import config_ia as cfg  # noqa: E402
 from mcp.server.mcpserver import MCPServer  # noqa: E402
 
-CATALOGO = Path(r"C:\Users\gaele\IA-Local\proyectos\CATALOGO.md")
+CATALOGO = cfg.HOME / "proyectos" / "CATALOGO.md"
 _ULTIMAS_LLAMADAS: dict[tuple, tuple[int, float]] = {}
 
 
@@ -161,8 +162,7 @@ def guardar_memoria(texto: str, etiqueta: str = "") -> str:
 @mcp.tool()
 def listar_proyectos() -> str:
     """Devuelve el catalogo de repositorios del usuario (nombre, ruta local, rama, ultimo commit, lenguajes,
-    manifiestos, tests y README). Los clones de GitHub estan en C:\\AI\\repos\\Gael1435 y las copias locales
-    de trabajo en C:\\dev\\alpha-killer y C:\\Users\\gaele\\OneDrive\\Desktop\\gestor_tareas_local.
+    manifiestos, tests y README). Los clones se leen de la carpeta configurada por IA_LOCAL_REPOS.
 
     Usela al empezar cualquier tarea sobre el codigo del usuario para saber que repos hay y donde estan.
     """
@@ -207,7 +207,7 @@ def buscar_codigo(consulta: str, repo: str = "", cantidad: int = 6) -> str:
         return f"Error al buscar en el codigo: {exc}"
     if not res:
         return ("Sin resultados. Si el indice esta vacio usa reindexar_codigo; si buscas un identificador exacto "
-                "prueba con grep/glob sobre C:\\AI\\repos\\Gael1435 o la carpeta local del repo.")
+                "prueba con grep/glob sobre la carpeta de clones configurada o la carpeta local del repo.")
     return ("Fragmentos de codigo encontrados (cita repo/archivo y lineas):\n\n" + codigo.formatear_resultados(res))
 
 
@@ -226,7 +226,7 @@ def reindexar_codigo(forzar: bool = False) -> str:
 
     Usela si el usuario ha cambiado codigo o hay repos nuevos que no aparecen en buscar_codigo.
     Con forzar=True reindexa todo (lento). Para indexados masivos grandes es mejor ejecutar por terminal:
-    python C:\\Users\\gaele\\IA-Local\\herramientas\\codigo.py indexar --gpu --batch 8
+    python <ruta_ia_local>/herramientas/codigo.py indexar --gpu --batch 8
     """
     try:
         st = codigo.indexar(forzar=forzar, usar_gpu=False, silencioso=True)

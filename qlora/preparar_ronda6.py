@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Estado de las correcciones reales del usuario y preparacion de la ronda 6.
 
-Lee C:\\AI\\qlora\\datos\\nuevos.jsonl (lo escribe `guardar_correccion` / comando `/corrige`),
+Lee <IA_LOCAL_QLORA>/datos/nuevos.jsonl (lo escribe `guardar_correccion` / comando `/corrige`),
 valida y deduplica, avisa si algun prompt solapa con los evaluadores (ciego/dev) y, cuando
 hay al menos --minimo correcciones (50 por defecto), exporta:
 
@@ -16,6 +16,8 @@ Uso:
 """
 from __future__ import annotations
 
+import os
+
 import argparse
 import importlib
 import json
@@ -25,9 +27,9 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
-DATOS = Path(__file__).resolve().parent
+DATOS = Path(__file__).resolve().parent / "datos"
 NUEVOS = DATOS / "nuevos.jsonl"
-TOOLS_DIR = Path(r"C:\Users\gaele\IA-Local\herramientas")
+TOOLS_DIR = Path(__file__).resolve().parent.parent / "herramientas"
 
 
 def norm(s: str) -> str:
@@ -186,7 +188,7 @@ def main(argv=None) -> int:
         return 0
     exportar(correcciones)
     print("Siguiente paso sugerido (cuando revises el holdout y la mezcla):")
-    print("  python C:\\AI\\qlora\\entrenar_qlora.py --continuar C:\\AI\\qlora\\salida\\adapter_v7 "
+    print("  python qlora/entrenar_qlora.py --continuar qlora/salida/adapter_v7 "
           "--train-archivo train_r6.jsonl --val-archivo val_r5.jsonl --epochs 1 --lr 3e-5 "
           "--grad-accum 8 --ordenar-longitud --salida-nombre adapter_v9")
     return 0

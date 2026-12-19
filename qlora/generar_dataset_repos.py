@@ -7,6 +7,8 @@ funcion en train / val / holdout para que el holdout no aparezca en entrenamient
 """
 from __future__ import annotations
 
+import os
+
 import ast
 import hashlib
 import inspect
@@ -14,9 +16,10 @@ import json
 import re
 from pathlib import Path
 
-DATOS = Path(r"C:\AI\qlora\datos")
-FLASK = Path(r"C:\AI\repos\externos\flask")
-EXPRESS = Path(r"C:\AI\repos\externos\express")
+DATOS = Path(__file__).resolve().parent / "datos"
+_EXT = Path(os.environ.get("IA_LOCAL_REPOS_EXTERNOS", str(Path.home() / "IA-Local-repos-externos")))
+FLASK = _EXT / "flask"
+EXPRESS = _EXT / "express"
 SEMILLA = "repo-ext-20261219"
 STOP = {"para", "with", "this", "that", "from", "into", "when", "then", "than", "have", "will", "should", "which",
         "return", "returns", "function", "value", "values", "used", "using", "default", "given", "object", "http"}

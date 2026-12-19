@@ -14,11 +14,12 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+import config_ia as cfg
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-BASE = Path(r"C:\Users\gaele\IA-Local")
+BASE = cfg.HOME
 CONFIG = BASE / "proyectos" / "pruebas_repos.json"
 
 

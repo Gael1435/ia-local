@@ -2,8 +2,8 @@
 """Analiza todos los repositorios (clones de GitHub + copias locales) y genera el catalogo.
 
 Salida:
-  C:\\Users\\gaele\\IA-Local\\proyectos\\catalogo.json
-  C:\\Users\\gaele\\IA-Local\\proyectos\\CATALOGO.md
+  <IA_LOCAL_HOME>/proyectos/catalogo.json
+  <IA_LOCAL_HOME>/proyectos/CATALOGO.md
 """
 from __future__ import annotations
 
@@ -15,16 +15,14 @@ import sys
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
+import config_ia as cfg
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-CLONES = Path(r"C:\AI\repos\Gael1435")
-LOCALES = {
-    "alpha-killer": Path(r"C:\dev\alpha-killer"),
-    "gestor_tareas_local": Path(r"C:\Users\gaele\OneDrive\Desktop\gestor_tareas_local"),
-}
-OUT_DIR = Path(r"C:\Users\gaele\IA-Local\proyectos")
+CLONES = cfg.CLONES
+LOCALES: dict[str, Path] = {}
+OUT_DIR = (cfg.HOME / "proyectos")
 SKIP_DIRS = {".git", "node_modules", "vendor", "dist", "build", ".dart_tool", "coverage", "__pycache__",
              ".venv", "venv", "env", "target", "obj", "bin", ".gradle", ".idea", ".next", ".nuxt",
              ".pytest_cache", ".mypy_cache", ".expo", "Pods", ".terraform", "storage"}
@@ -185,9 +183,9 @@ def main() -> int:
     (OUT_DIR / "catalogo.json").write_text(json.dumps(salida, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Markdown
-    md = ["# Catalogo de repositorios de Gael1435",
+    md = ["# Catalogo de repositorios",
           "",
-          f"Generado: {salida['generado']} · {len(repos)} repositorios (clones en `C:\\AI\\repos\\Gael1435`; copias locales de trabajo en `C:\\dev\\alpha-killer` y `...\\Desktop\\gestor_tareas_local`).",
+          f"Generado: {salida['generado']} · {len(repos)} repositorios (clones en `{CLONES}`; copias locales en `{LOCALES}`).",
           "",
           "| Repo | Rama | Ultimo commit | Tam. | Archivos | Lenguajes | Tests | Ruta local |",
           "|---|---|---|---|---|---|---|---|"]

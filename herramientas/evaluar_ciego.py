@@ -25,6 +25,7 @@ import unicodedata
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
+import config_ia as cfg
 
 import requests
 
@@ -35,8 +36,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from evaluar_agente import BANNED, HONEST  # noqa: E402
 
 OLLAMA = "http://127.0.0.1:11434"
-OUT_DIR = Path(r"C:\Users\gaele\IA-Local\revisiones")
-DATOS = Path(r"C:\AI\qlora\datos")
+OUT_DIR = (cfg.HOME / "revisiones")
+DATOS = (cfg.QLORA / "datos")
 URLRX = r"https?://|www\.|\.(?:com|es|org|net|gob|mx)\b"
 WRONG_SIZE = r"\b(?:7|8|9|13|14|32|70)\s?B\b"
 

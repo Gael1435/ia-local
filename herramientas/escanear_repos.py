@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Escaneo estatico rapido de todos los repositorios del usuario (Gael1435).
+"""Escaneo estatico rapido de todos los repositorios del usuario.
 
 - Sintaxis: PHP (php -l via XAMPP), Python (py_compile), JS (node --check), JSON (json.loads)
 - Patrones de riesgo/calidad: secretos, eval, shell=True, verify=False, CORS abierto, except pass, TODO/FIXME, console.log
-- Salida: C:\\Users\\gaele\\IA-Local\\revisiones\\scan_general.json y 00-scan-general-AAAAMMDD.md
+- Salida: <IA_LOCAL_HOME>/revisiones/scan_general.json y 00-scan-general-AAAAMMDD.md
 """
 from __future__ import annotations
 
@@ -16,17 +16,15 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
+import config_ia as cfg
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-CLONES = Path(r"C:\AI\repos\Gael1435")
-LOCALES = {
-    "alpha-killer": Path(r"C:\dev\alpha-killer"),
-    "gestor_tareas_local": Path(r"C:\Users\gaele\OneDrive\Desktop\gestor_tareas_local"),
-}
-OUT_DIR = Path(r"C:\Users\gaele\IA-Local\revisiones")
-PHP = r"C:\xampp\php\php.exe"
+CLONES = cfg.CLONES
+LOCALES: dict[str, Path] = {}
+OUT_DIR = (cfg.HOME / "revisiones")
+PHP = os.environ.get("IA_LOCAL_PHP", "php")
 SKIP_DIRS = {".git", "node_modules", "vendor", "dist", "build", ".dart_tool", "coverage", "__pycache__", ".venv", "venv", "target", "obj", "bin", ".gradle", ".idea", "storage", "Debug", "Release", ".next", ".expo", "Pods"}
 
 PATTERNS = [
@@ -178,7 +176,7 @@ def main() -> int:
     fecha = datetime.now().strftime("%Y%m%d")
     data = {"generado": datetime.now().isoformat(timespec="seconds"), "segundos": round(time.time() - t0, 1), "repos": resultados}
     (OUT_DIR / "scan_general.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    md = [f"# Escaneo general de repositorios (Gael1435) — {fecha}", "",
+    md = [f"# Escaneo general de repositorios - {fecha}", "",
           f"Generado en {data['segundos']}s. Cubre {len(resultados)} repositorios (sin `node_modules`, `vendor`, `dist`, etc.).", "",
           "> Nota: los patrones son indicios para revisar manualmente, no todos son vulnerabilidades reales.", "",
           "| Repo | LOC | Lint OK | Fallos lint | Secretos (alta) | Patrones a revisar | Info (estilo) |", "|---|---:|---:|---:|---:|---|---|"]

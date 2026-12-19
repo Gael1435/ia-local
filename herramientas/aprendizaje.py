@@ -14,14 +14,15 @@ import sys
 import unicodedata
 from datetime import datetime
 from pathlib import Path
+import config_ia as cfg
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-BASE = Path(r"C:\Users\gaele\IA-Local")
+BASE = cfg.HOME
 MEM_DIR = BASE / "memoria"
 LECCIONES = MEM_DIR / "lecciones.md"
-NUEVOS = Path(r"C:\AI\qlora\datos\nuevos.jsonl")
+NUEVOS = cfg.QLORA / "datos" / "nuevos.jsonl"
 MAX_REGLA = 600
 MAX_RESPUESTA = 4000
 HEADER = (

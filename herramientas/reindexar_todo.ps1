@@ -1,17 +1,21 @@
-# Reindexa documentos, codigo y simbolos de IA Local (uso manual o tarea programada diaria).
-# Escribe el registro en C:\AI\logs_reindex.txt
-$ErrorActionPreference = 'Continue'
-$py = 'C:\Users\gaele\AppData\Local\Programs\Python\Python311\python.exe'
-$base = 'C:\Users\gaele\IA-Local\herramientas'
-$log = 'C:\AI\logs_reindex.txt'
-$oll = Join-Path $env:LOCALAPPDATA 'Programs\Ollama\ollama.exe'
-New-Item -ItemType Directory -Force -Path 'C:\AI' | Out-Null
-Add-Content -Path $log -Value "=== Reindexado $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') ===" -Encoding UTF8
-try { & $oll stop mimo-v2.6:9b *> $null } catch {}
-try { & $oll stop qwen3.5-4b-personal:latest *> $null } catch {}
-Start-Sleep -Seconds 2
-$env:PYTHONUTF8 = '1'
-& $py "$base\codigo.py" indexar --gpu --batch 8 *>> $log
-& $py "$base\rag.py" indexar *>> $log
-& $py "$base\simbolos.py" indexar *>> $log
-Add-Content -Path $log -Value "=== Fin $(Get-Date -Format 'HH:mm:ss') ===" -Encoding UTF8
+# Reindexa documentos, memoria, codigo y simbolos de IA Local.
+# Variables opcionales: IA_LOCAL_HOME (raiz de datos), IA_LOCAL_QLORA, IA_LOCAL_PYTHON.
+$ErrorActionPreference = 'Stop'
+$base = if ($env:IA_LOCAL_HOME) { $env:IA_LOCAL_HOME } else { Join-Path $env:USERPROFILE 'IA-Local' }
+$tools = Join-Path $PSScriptRoot ''
+$py = if ($env:IA_LOCAL_PYTHON) { $env:IA_LOCAL_PYTHON } else { 'python' }
+$logDir = Join-Path $base 'logs'
+if (-not (Test-Path $logDir)) { New-Item -ItemType Directory -Force -Path $logDir | Out-Null }
+$log = Join-Path $logDir 'logs_reindex.txt'
+
+function Log($msg) {
+    $line = "[{0}] {1}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $msg
+    Write-Host $line
+    Add-Content -Path $log -Value $line -Encoding utf8
+}
+
+Log "Inicio reindexado ($base)"
+& $py (Join-Path $tools 'rag.py') indexar *>> $log
+& $py (Join-Path $tools 'codigo.py') indexar --gpu *>> $log
+& $py (Join-Path $tools 'simbolos.py') indexar *>> $log
+Log "Reindexado terminado"

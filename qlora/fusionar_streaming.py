@@ -7,6 +7,8 @@ guarda en fp16 en shards nuevos con su model.safetensors.index.json. Uso:
 """
 from __future__ import annotations
 
+import os
+
 import argparse
 import json
 import shutil
@@ -21,7 +23,7 @@ from safetensors.torch import load_file, save_file
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-BASE_DIR = Path(r"C:\AI\qlora\models\Qwen3.5-4B")
+BASE_DIR = Path(os.environ.get("IA_LOCAL_BASE_MODEL", str(Path(__file__).resolve().parent / "models" / "Qwen3.5-4B")))
 MAX_SHARD = 2_200_000_000  # ~2.2 GB por shard
 COPIAR = [
     "config.json", "generation_config.json", "tokenizer.json", "tokenizer_config.json",
@@ -32,8 +34,8 @@ COPIAR = [
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--adapter", default=r"C:\AI\qlora\salida\adapter\checkpoints\checkpoint-74")
-    ap.add_argument("--salida", default=r"C:\AI\qlora\salida\modelo_merged")
+    ap.add_argument("--adapter", default=str(Path(__file__).resolve().parent / "salida" / "adapter" / "checkpoints" / "checkpoint-74"))
+    ap.add_argument("--salida", default=str(Path(__file__).resolve().parent / "salida" / "modelo_merged"))
     args = ap.parse_args()
     adir = Path(args.adapter)
     out = Path(args.salida)

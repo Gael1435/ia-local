@@ -17,12 +17,13 @@ import json
 import sys
 from datetime import datetime
 from pathlib import Path
+import config_ia as cfg
 
-BASE = Path(r"C:\Users\gaele\IA-Local")
+BASE = cfg.HOME
 REV = BASE / "revisiones"
 TOOLS = BASE / "herramientas"
 HIST = REV / "eval_auto_historial.jsonl"
-NUEVOS = Path(r"C:\AI\qlora\datos\nuevos.jsonl")
+NUEVOS = cfg.QLORA / "datos" / "nuevos.jsonl"
 sys.path.insert(0, str(TOOLS))
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -114,7 +115,7 @@ def escribir_informe(casos: list[dict]) -> Path:
 def contar() -> int:
     try:
         import subprocess
-        out = subprocess.run([sys.executable, r"C:\AI\qlora\datos\preparar_ronda6.py"], capture_output=True, text=True, timeout=30)
+        out = subprocess.run([sys.executable, str(cfg.QLORA / "preparar_ronda6.py")], capture_output=True, text=True, timeout=30)
         for line in out.stdout.splitlines():
             if line.startswith("Correcciones reales:"):
                 return int(line.split(":")[1].strip().split()[0])

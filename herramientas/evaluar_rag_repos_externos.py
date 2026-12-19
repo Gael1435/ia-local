@@ -10,8 +10,9 @@ import time
 import unicodedata
 from datetime import datetime
 from pathlib import Path
+import config_ia as cfg
 
-WORKDIR = Path(r"C:\Users\gaele\IA-Local")
+WORKDIR = cfg.HOME
 TOOLS = WORKDIR / "herramientas"
 OUT_DIR = WORKDIR / "revisiones"
 sys.path.insert(0, str(TOOLS))

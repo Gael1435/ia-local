@@ -19,7 +19,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-BASE = Path(r"C:\AI\qlora")
+BASE = Path(os.environ.get("IA_LOCAL_QLORA", str(Path(__file__).resolve().parent)))
 MODEL_DIR = BASE / "models" / "Qwen3.5-4B"
 ADAPTER = BASE / "salida" / "adapter"
 MERGED = BASE / "salida" / "modelo_merged"

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Indice de codigo de los repositorios del usuario (RAG especifico de codigo).
 
-- Indexa los clones de GitHub (C:\\AI\\repos\\Gael1435\\*) y las copias locales de trabajo.
+  - Indexa los clones de GitHub (IA_LOCAL_REPOS) y las copias locales de trabajo.
 - Fragmenta por lineas (codigo ~70 lineas, docs ~100) con solapamiento.
 - Embeddings con qwen3-embedding:0.6b (GPU en indexado masivo; CPU en consultas para no
   desalojar al modelo principal de la VRAM).
-- Base: C:\\Users\\gaele\\IA-Local\\memoria\\codigo.sqlite
+- Base: <IA_LOCAL_HOME>/memoria/codigo.sqlite
 
 Uso:
     python codigo.py previsualizar
@@ -25,6 +25,7 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
+import config_ia as cfg
 
 import numpy as np
 import requests
@@ -33,15 +34,12 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-BASE = Path(r"C:\Users\gaele\IA-Local")
+BASE = cfg.HOME
 MEM_DIR = BASE / "memoria"
 DB_PATH = MEM_DIR / "codigo.sqlite"
-CLONES = Path(r"C:\AI\repos\Gael1435")
-EXTERNOS = Path(r"C:\AI\repos\externos")
-LOCALES = {
-    "alpha-killer": Path(r"C:\dev\alpha-killer"),
-    "gestor_tareas_local": Path(r"C:\Users\gaele\OneDrive\Desktop\gestor_tareas_local"),
-}
+CLONES = cfg.CLONES
+EXTERNOS = cfg.EXTERNOS
+LOCALES: dict[str, Path] = {}
 OLLAMA = "http://127.0.0.1:11434"
 EMBED_MODEL = "qwen3-embedding:0.6b"
 

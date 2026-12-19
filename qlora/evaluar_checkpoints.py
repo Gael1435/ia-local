@@ -9,7 +9,7 @@ from peft import PeftModel
 import torch
 from transformers import AutoModelForImageTextToText, AutoTokenizer, BitsAndBytesConfig
 
-BASE = Path(r"C:\AI\qlora")
+BASE = Path(os.environ.get("IA_LOCAL_QLORA", str(Path(__file__).resolve().parent)))
 MODEL_DIR = BASE / "models" / "Qwen3.5-4B"
 OUT = BASE / "salida" / "comparacion_checkpoints.json"
 
